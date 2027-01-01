@@ -50,7 +50,7 @@ All values are text, ready to print, in the language of the document. Don't form
 
 | Format                    | Example                      |
 | ------------------------- | ---------------------------- |
-| Date                      | `01.10.2026`                 |
+| Date                      | `01.10.2027`                 |
 | Amount, with its currency | `CHF 1'000.00`               |
 | Negative amount           | `CHF -50.00`                 |
 | Rate                      | `8.1 %`                      |
@@ -73,19 +73,20 @@ endif %]
 
 ### Organization, in both types
 
-| Variable                            | Contains                                 | Format      | Can be empty   |
-| ----------------------------------- | ---------------------------------------- | ----------- | -------------- |
-| `nullish.organization.name`         | Name of the organization                 | text        | no             |
-| `nullish.organization.careOf`       | Care of, without the "c/o"               | text        | yes            |
-| `nullish.organization.address`      | Street and number only                   | text        | yes            |
-| `nullish.organization.postalCode`   | Postal code                              | text        | yes            |
-| `nullish.organization.city`         | City                                     | text        | yes            |
-| `nullish.organization.country`      | Country, with the two fields below       | object      | yes            |
-| `nullish.organization.country.code` | Country code, e.g. `CH`                  | two letters | with `country` |
-| `nullish.organization.country.name` | Country, in the language of the document | text        | with `country` |
-| `nullish.organization.email`        | Email address                            | text        | yes            |
-| `nullish.organization.phone`        | Phone number                             | phone       | yes            |
-| `nullish.organization.website`      | Website address                          | URL         | yes            |
+| Variable                              | Contains                                 | Format      | Can be empty   |
+| ------------------------------------- | ---------------------------------------- | ----------- | -------------- |
+| `nullish.organization.name`           | Name of the organization                 | text        | no             |
+| `nullish.organization.careOf`         | Care of, without the "c/o"               | text        | yes            |
+| `nullish.organization.address`        | Street only                              | text        | yes            |
+| `nullish.organization.buildingNumber` | Building number, e.g. `131` or `7a`      | text        | yes            |
+| `nullish.organization.postalCode`     | Postal code                              | text        | yes            |
+| `nullish.organization.city`           | City                                     | text        | yes            |
+| `nullish.organization.country`        | Country, with the two fields below       | object      | yes            |
+| `nullish.organization.country.code`   | Country code, e.g. `CH`                  | two letters | with `country` |
+| `nullish.organization.country.name`   | Country, in the language of the document | text        | with `country` |
+| `nullish.organization.email`          | Email address                            | text        | yes            |
+| `nullish.organization.phone`          | Phone number                             | phone       | yes            |
+| `nullish.organization.website`        | Website address                          | URL         | yes            |
 
 ### Invoice
 
@@ -95,7 +96,8 @@ endif %]
 | `nullish.organization.vatNumber`     | VAT number, e.g. `CHE-123.456.789 MWST`. Not available in payslips. | text                                               | yes, without VAT settings                |
 | `nullish.client.name`                | Name of the client                                                  | text                                               | no                                       |
 | `nullish.client.careOf`              | Care of, without the "c/o"                                          | text                                               | yes                                      |
-| `nullish.client.address`             | Street and number only                                              | text                                               | yes                                      |
+| `nullish.client.address`             | Street only                                                         | text                                               | yes                                      |
+| `nullish.client.buildingNumber`      | Building number                                                     | text                                               | yes                                      |
 | `nullish.client.postalCode`          | Postal code                                                         | text                                               | yes                                      |
 | `nullish.client.city`                | City                                                                | text                                               | yes                                      |
 | `nullish.client.country`             | Country, with the two fields below                                  | object                                             | yes                                      |
@@ -135,7 +137,8 @@ One PDF can contain several payslips. The template repeats the whole page with `
 | `payslip.employee.lastName`              | Last name                                     | text                        | no                                                  |
 | `payslip.employee.socialInsuranceNumber` | AHV number, e.g. `756.0000.0000.00`           | text                        | yes                                                 |
 | `payslip.employee.careOf`                | Care of, without the "c/o"                    | text                        | yes                                                 |
-| `payslip.employee.address`               | Street and number only                        | text                        | yes                                                 |
+| `payslip.employee.address`               | Street only                                   | text                        | yes                                                 |
+| `payslip.employee.buildingNumber`        | Building number                               | text                        | yes                                                 |
 | `payslip.employee.postalCode`            | Postal code                                   | text                        | no                                                  |
 | `payslip.employee.city`                  | City                                          | text                        | no                                                  |
 | `payslip.employee.country`               | Country, with the two fields below            | object                      | yes                                                 |
@@ -143,7 +146,7 @@ One PDF can contain several payslips. The template repeats the whole page with `
 | `payslip.employee.country.name`          | Country, in the language of the document      | text                        | with `country`                                      |
 | `payslip.employee.iban`                  | Bank account the salary is paid to            | IBAN                        | yes                                                 |
 | `payslip.status`                         | Status                                        | `draft`, `issued` or `paid` | no                                                  |
-| `payslip.month`                          | Month, e.g. `March 2026`                      | text                        | yes, when the payslip doesn't cover the whole month |
+| `payslip.month`                          | Month, e.g. `March 2027`                      | text                        | yes, when the payslip doesn't cover the whole month |
 | `payslip.startOn`                        | First day                                     | date                        | no                                                  |
 | `payslip.endOn`                          | Last day                                      | date                        | no                                                  |
 | `payslip.currency`                       | Currency. The amounts already include it.     | text                        | no                                                  |
